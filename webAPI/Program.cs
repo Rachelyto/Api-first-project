@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using NLog.Web;
 using Repository;
 using Service;
 
@@ -15,16 +16,15 @@ builder.Services.AddTransient<IUserService, UserService>();
 builder.Services.AddTransient<IProductService, ProductService>();
 builder.Services.AddTransient<ICategoryService, CategoryService>();
 builder.Services.AddTransient<IOrderService, OrderService>();
-//builder.Services.AddDbContext<_216775882_MyStoreDBContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString
-//    ("Data Source=srv2\\pupils;Initial Catalog=216775882_MyStoreDB;Integrated Security=True;Trust Server Certificate=True")),ServiceLifetime.Transient);
 builder.Services.AddDbContext<_216775882_MyStoreDBContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("MyStore")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("home")));
 builder.Services.AddOpenApi();
+builder.Host.UseNLog();
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+if (app.Environment.IsEnvironment("School"))
 {
     app.MapOpenApi();
     app.UseSwaggerUI(options =>

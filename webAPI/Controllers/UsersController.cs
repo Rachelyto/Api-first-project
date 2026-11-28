@@ -11,10 +11,14 @@ namespace webAPI.Controllers
     [ApiController]
     public class UsersController : ControllerBase
     {
+        ILogger<UsersController> logger;
         private readonly IUserService userService;
-        public UsersController(IUserService userService)
+        IConfiguration configuration;
+        public UsersController(IUserService userService, IConfiguration configuration, ILogger<UsersController> logger)
         {
+            this.logger = logger;
             this.userService = userService;
+            this.configuration = configuration;
         }
         // GET: api/<UsersController>
         [HttpGet]
@@ -51,7 +55,8 @@ namespace webAPI.Controllers
         public async Task<ActionResult<User>> Post([FromBody] LoginUser loginUser)
         {
             User login =await userService.Login(loginUser);
-            if(login == null) return NoContent();              
+            if(login == null) return NoContent();
+            logger.LogInformation("user succesfully login");
             return Ok(login);
         }
         

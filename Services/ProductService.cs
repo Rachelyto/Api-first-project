@@ -14,9 +14,9 @@ namespace Service
         {
             this.repository = repository;
         }
-        public async Task<IEnumerable<Product>> GetAllProducts()
+        public async Task<IEnumerable<Product>> GetAllProducts(string? name, int? minPrice, int? maxPrice, string? desc, int[]? categoriesId, int position = 1, int skip = 8)
         {
-            return await repository.GetAllProducts();
+            return await repository.GetAllProducts(name, minPrice, maxPrice, desc, categoriesId, position, skip);
         }
     }
 }

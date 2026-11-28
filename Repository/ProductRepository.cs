@@ -13,10 +13,16 @@ namespace Repository
         {
             this.dbContext = dbContext;
         }
-        public async Task<IEnumerable<Product>> GetAllProducts()
+        public async Task<IEnumerable<Product>> GetAllProducts(string? name, int? minPrice, int? maxPrice, string? desc, int[]? categoriesId, int position = 1, int skip = 8)
         {
 
-            return await dbContext.Products.ToListAsync();
+            return await dbContext.Products.Where(product =>
+                 (desc == null ? (true) : (product.Description.Contains(desc)))
+                 && (name == null ? (true) : (product.ProductName.Contains(name)))
+                 && ((minPrice == null) ? (true) : (product.Price >= minPrice))
+                 && ((maxPrice == null) ? (true) : (product.Price <= maxPrice))
+                 && ((categoriesId.Length == 0) ? (true) : (categoriesId.Contains(product.CategoryId))))
+                .OrderBy(product => product.Price).ToListAsync();
         }
     }
 }

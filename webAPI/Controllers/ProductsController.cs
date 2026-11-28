@@ -17,9 +17,9 @@ namespace webAPI.Controllers
         }
         // GET: api/<ProductsController>
         [HttpGet]
-        public async Task<IEnumerable<Product>> Get()
+        public async Task<IEnumerable<Product>> Get(string? name, int? minPrice, int? maxPrice, string? desc, [FromQuery] int[]? categoriesId, int position = 1, int skip = 8)
         {
-            return await productService.GetAllProducts();
+            return await productService.GetAllProducts(name, minPrice, maxPrice, desc, categoriesId, position, skip);
         }
 
         // GET api/<ProductsController>/5
