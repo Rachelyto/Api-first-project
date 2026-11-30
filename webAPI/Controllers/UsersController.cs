@@ -1,6 +1,7 @@
 ﻿using Entity;
 using Microsoft.AspNetCore.Mvc;
 using Service;
+//This using isn't used in this file: you can remove it
 using System.Text.Json;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
@@ -36,6 +37,7 @@ namespace webAPI.Controllers
             return Ok(user);
         }
         [HttpPost("checkPassword")]
+        //The assignment asks all functions to use async/await: return Task<int> here; the password-strength service's own call may stay synchronous
         public int PasswordCheck([FromBody] string password)
         {
             return userService.ValidatePassword(password);
