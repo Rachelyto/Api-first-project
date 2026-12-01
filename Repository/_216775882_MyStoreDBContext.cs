@@ -6,6 +6,7 @@ using Entity;
 using Microsoft.EntityFrameworkCore;
 namespace Repository;
 
+//The assignment asks the database and the DbContext to have logical names related to the shop: _216775882_ is not a shop name, so choose a clearer one
 public partial class _216775882_MyStoreDBContext : DbContext
 {
     public _216775882_MyStoreDBContext()

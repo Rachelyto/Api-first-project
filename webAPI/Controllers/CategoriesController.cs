@@ -25,6 +25,7 @@ namespace webAPI.Controllers
 
         // GET api/<CategoriesController>/5
         [HttpGet("{id}")]
+        //The assignment asks all functions to use async/await: return Task<string> and await the service call
         public string Get(int id)
         {
             return "value";
@@ -32,12 +33,14 @@ namespace webAPI.Controllers
 
         // POST api/<CategoriesController>
         [HttpPost]
+        //The assignment asks all functions to use async/await: return Task<IActionResult> and await the service call
         public void Post([FromBody] string value)
         {
         }
 
         // PUT api/<CategoriesController>/5
         [HttpPut("{id}")]
+        //The assignment asks all functions to use async/await: return Task<IActionResult> and await the service call
         public void Put(int id, [FromBody] string value)
         {
         }
