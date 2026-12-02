@@ -18,6 +18,7 @@ namespace Service
 
         public async Task<User> AddUser(User user)
         {
+            //The assignment asks the strength threshold to be read from the config (IConfiguration), not written as a number: where is it read?
             if (ValidatePassword(user.Password) > 2)
                 return await repository.AddUser(user);
             return null;
@@ -32,6 +33,7 @@ namespace Service
         }
         public async Task<User> UpdateUser(int id, User user)
         {
+            //The assignment asks the strength threshold to be read from the config (IConfiguration), not written as a number: where is it read?
             if (ValidatePassword(user.Password) < 3)
                 return null;
             return await repository.UpdateUser(id, user);
