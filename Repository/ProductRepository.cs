@@ -8,8 +8,8 @@ namespace Repository
 {
     public class ProductRepository : IProductRepository
     {
-        _216775882_MyStoreDBContext dbContext;
-        public ProductRepository(_216775882_MyStoreDBContext dbContext)
+        MyStoreDBContext dbContext;
+        public ProductRepository(MyStoreDBContext dbContext)
         {
             this.dbContext = dbContext;
         }
@@ -22,7 +22,8 @@ namespace Repository
                  && ((minPrice == null) ? (true) : (product.Price >= minPrice))
                  && ((maxPrice == null) ? (true) : (product.Price <= maxPrice))
                  && ((categoriesId.Length == 0) ? (true) : (categoriesId.Contains(product.CategoryId))))
-                .OrderBy(product => product.Price).ToListAsync();
+                .OrderBy(product => product.Price).Include(p => p.Category).ToListAsync();
+    
         }
     }
 }

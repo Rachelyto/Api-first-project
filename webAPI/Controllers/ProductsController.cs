@@ -1,4 +1,6 @@
-﻿using Entity;
+﻿using AutoMapper;
+using DTO;
+using Entity;
 using Microsoft.AspNetCore.Mvc;
 using Service;
 
@@ -11,15 +13,19 @@ namespace webAPI.Controllers
     public class ProductsController : ControllerBase
     {
         private readonly IProductService productService;
-        public ProductsController(IProductService productService)
+        private readonly IMapper mapper;
+
+        public ProductsController(IProductService productService, IMapper mapper)
         {
             this.productService = productService;
+            this.mapper = mapper;
         }
         // GET: api/<ProductsController>
         [HttpGet]
-        public async Task<IEnumerable<Product>> Get(string? name, int? minPrice, int? maxPrice, string? desc, [FromQuery] int[]? categoriesId, int position = 1, int skip = 8)
+        public async Task<IEnumerable<ProductDTO>> Get(string? name, int? minPrice, int? maxPrice, string? desc, [FromQuery] int[]? categoriesId, int position = 1, int skip = 8)
         {
-            return await productService.GetAllProducts(name, minPrice, maxPrice, desc, categoriesId, position, skip);
+            IEnumerable<Product> products = await productService.GetAllProducts(name, minPrice, maxPrice, desc, categoriesId, position, skip);
+            return mapper.Map<IEnumerable<ProductDTO>>(products);
         }
 
         // GET api/<ProductsController>/5

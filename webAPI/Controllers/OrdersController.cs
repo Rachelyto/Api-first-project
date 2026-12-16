@@ -1,4 +1,6 @@
-﻿using Entity;
+﻿using AutoMapper;
+using DTO;
+using Entity;
 using Microsoft.AspNetCore.Mvc;
 using Service;
 
@@ -11,9 +13,11 @@ namespace webAPI.Controllers
     public class OrdersController : ControllerBase
     {
         private readonly IOrderService orderService;
-        public OrdersController(IOrderService orderService)
+        private readonly IMapper mapper;
+        public OrdersController(IOrderService orderService, IMapper mapper)
         {
             this.orderService = orderService;
+            this.mapper = mapper;
         }
         // GET: api/<OrdersController>
         [HttpGet]
@@ -24,23 +28,26 @@ namespace webAPI.Controllers
 
         // GET api/<OrdersController>/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<Order>> Get(int id)
+        public async Task<ActionResult<OrderDTOResponse>> Get(int id)
         {
             Order order=await orderService.GetOrderById(id);
             if (order == null)
                 return NoContent();
-            return Ok(order);
+            return Ok(mapper.Map<OrderDTOResponse>(order));
             
         }
 
         // POST api/<OrdersController>
         [HttpPost]
-        public async Task<ActionResult<Order>> Post([FromBody] Order order)
+        public async Task<ActionResult<OrderDTOResponse>> Post([FromBody] OrderDTORequest orderDto)
         {
-            Order added = await orderService.AddOrder(order);
+            Order added = mapper.Map<Order>(orderDto);
+            added= await orderService.AddOrder(added);
             if (added == null) return BadRequest();
-            return CreatedAtAction(nameof(Get), new { id = added.Id },
-            added);
+            OrderDTOResponse orderdtoget = mapper.Map<Order, OrderDTOResponse>(added);
+
+            return CreatedAtAction(nameof(Get), new { id = orderdtoget.UserId },
+            orderdtoget);
         }
 
         // PUT api/<OrdersController>/5

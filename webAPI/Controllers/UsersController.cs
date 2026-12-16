@@ -1,4 +1,6 @@
-﻿using Entity;
+﻿using AutoMapper;
+using DTO;
+using Entity;
 using Microsoft.AspNetCore.Mvc;
 using Service;
 using System.Text.Json;
@@ -14,11 +16,13 @@ namespace webAPI.Controllers
         ILogger<UsersController> logger;
         private readonly IUserService userService;
         IConfiguration configuration;
-        public UsersController(IUserService userService, IConfiguration configuration, ILogger<UsersController> logger)
+        IMapper mapper;
+        public UsersController(IUserService userService, IConfiguration configuration, ILogger<UsersController> logger, IMapper mapper)
         {
             this.logger = logger;
             this.userService = userService;
             this.configuration = configuration;
+            this.mapper = mapper;
         }
         // GET: api/<UsersController>
         [HttpGet]
@@ -29,11 +33,11 @@ namespace webAPI.Controllers
 
         // GET api/<UsersController>/5
         [HttpGet("{id}")]
-        public async Task<IActionResult> Get(int id)
+        public async Task<ActionResult> Get(int id)
         {
             User user =await userService.GetUserById(id);
             if (user == null) return NoContent();
-            return Ok(user);
+            return Ok(mapper.Map<UserDTOResponse>(user));
         }
         [HttpPost("checkPassword")]
         public int PasswordCheck([FromBody] string password)
@@ -43,31 +47,34 @@ namespace webAPI.Controllers
 
         // POST api/<UsersController>
         [HttpPost]
-        public async Task<ActionResult<User>> Post([FromBody] User user)
+        public async Task<ActionResult<UserDTOResponse>> Post([FromBody] UserDTORequest user)
         {
-            User added =await userService.AddUser(user);
+            User added =mapper.Map<User>(user);
+            added = await userService.AddUser(added);
             if (added == null) return BadRequest();
-            return CreatedAtAction(nameof(Get), new { id = added.Id },
-            added);
+            UserDTOResponse userDTO = mapper.Map<User, UserDTOResponse>(added);
+            return CreatedAtAction(nameof(Get), new { id = userDTO.Id }, userDTO);
+
         }
         // POST api/<UsersController>
         [HttpPost("login")]
-        public async Task<ActionResult<User>> Post([FromBody] LoginUser loginUser)
+        public async Task<ActionResult<UserDTOResponse>> Post([FromBody] LoginUser loginUser)
         {
             User login =await userService.Login(loginUser);
             if(login == null) return NoContent();
             logger.LogInformation("user succesfully login");
-            return Ok(login);
+            return Ok(mapper.Map<UserDTOResponse>(login));
         }
         
 
         // PUT api/<UsersController>/5
         [HttpPut("{id}")]
-        public async Task<IActionResult> Put(int id, [FromBody] User userToUpdate)
+        public async Task<ActionResult<UserDTOResponse>> Put(int id, [FromBody] UserDTORequest userToUpdate)
         {
-            User update=await userService.UpdateUser(id, userToUpdate);
+            User update=mapper.Map<User>(userToUpdate);
+            update = await userService.UpdateUser(id, update);
             if (update == null) return BadRequest();
-            return Ok(update);
+            return Ok(mapper.Map<UserDTOResponse>(update));
         }
 
         // DELETE api/<UsersController>/5

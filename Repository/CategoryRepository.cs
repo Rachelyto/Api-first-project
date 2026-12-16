@@ -8,8 +8,8 @@ namespace Repository
 {
     public class CategoryRepository : ICategoryRepository
     {
-        _216775882_MyStoreDBContext dbContext;
-        public CategoryRepository(_216775882_MyStoreDBContext dbContext)
+        MyStoreDBContext dbContext;
+        public CategoryRepository(MyStoreDBContext dbContext)
         {
             this.dbContext = dbContext;
         }

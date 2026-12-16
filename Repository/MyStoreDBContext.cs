@@ -6,13 +6,13 @@ using Entity;
 using Microsoft.EntityFrameworkCore;
 namespace Repository;
 
-public partial class _216775882_MyStoreDBContext : DbContext
+public partial class MyStoreDBContext : DbContext
 {
-    public _216775882_MyStoreDBContext()
+    public MyStoreDBContext()
     {
     }
 
-    public _216775882_MyStoreDBContext(DbContextOptions<_216775882_MyStoreDBContext> options)
+    public MyStoreDBContext(DbContextOptions<MyStoreDBContext> options)
         : base(options)
     {
     }
@@ -32,11 +32,11 @@ public partial class _216775882_MyStoreDBContext : DbContext
         modelBuilder.Entity<Category>(entity =>
         {
             entity.Property(e => e.Id).HasColumnName("ID");
-            entity.Property(e => e.Category1)
+            entity.Property(e => e.CategoryName)
                 .IsRequired()
                 .HasMaxLength(10)
                 .IsFixedLength()
-                .HasColumnName("Category");
+                .HasColumnName("CategoryName");
         });
 
         modelBuilder.Entity<Order>(entity =>

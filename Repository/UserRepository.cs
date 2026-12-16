@@ -6,8 +6,8 @@ namespace Repository
     
     public class UserRepository : IUserRepository
     {
-        _216775882_MyStoreDBContext dbContext;
-        public UserRepository(_216775882_MyStoreDBContext dbContext)
+        MyStoreDBContext dbContext;
+        public UserRepository(MyStoreDBContext dbContext)
         {
             this.dbContext = dbContext;
         }

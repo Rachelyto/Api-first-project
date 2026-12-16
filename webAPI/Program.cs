@@ -16,15 +16,17 @@ builder.Services.AddTransient<IUserService, UserService>();
 builder.Services.AddTransient<IProductService, ProductService>();
 builder.Services.AddTransient<ICategoryService, CategoryService>();
 builder.Services.AddTransient<IOrderService, OrderService>();
-builder.Services.AddDbContext<_216775882_MyStoreDBContext>(options =>
+builder.Services.AddDbContext<MyStoreDBContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("home")));
 builder.Services.AddOpenApi();
+builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 builder.Host.UseNLog();
+
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsEnvironment("School"))
+if (app.Environment.IsEnvironment("home"))
 {
     app.MapOpenApi();
     app.UseSwaggerUI(options =>

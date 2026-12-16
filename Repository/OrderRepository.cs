@@ -1,4 +1,5 @@
 ﻿using Entity;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -7,8 +8,8 @@ namespace Repository
 {
     public class OrderRepository : IOrderRepository
     {
-        _216775882_MyStoreDBContext dbContext;
-        public OrderRepository(_216775882_MyStoreDBContext dbContext)
+        MyStoreDBContext dbContext;
+        public OrderRepository(MyStoreDBContext dbContext)
         {
             this.dbContext = dbContext;
         }
@@ -16,8 +17,11 @@ namespace Repository
         {
             await dbContext.Orders.AddAsync(order);
             await dbContext.SaveChangesAsync();
-            return order;
-            
+            return await dbContext.Orders
+            .Include(o => o.OrderIteams)
+            .ThenInclude(i => i.Product)
+            .FirstAsync(o => o.Id == order.Id);
+
         }
 
         public async Task<Order> GetOrderById(int id)
