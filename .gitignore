@@ -4,3 +4,5 @@
 .vs/
 *.user
 *.suo
+# Data API builder secrets
+.env

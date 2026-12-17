@@ -75,17 +75,14 @@ public partial class MyStoreDBContext : DbContext
             entity.Property(e => e.CategoryId).HasColumnName("Category_id");
             entity.Property(e => e.Description)
                 .IsRequired()
-                .HasMaxLength(10)
-                .IsFixedLength();
+                .HasMaxLength(100);
             entity.Property(e => e.ImageName)
                 .IsRequired()
-                .HasMaxLength(10)
-                .IsFixedLength()
+                .HasMaxLength(100)
                 .HasColumnName("image_name");
             entity.Property(e => e.ProductName)
                 .IsRequired()
-                .HasMaxLength(10)
-                .IsFixedLength()
+                .HasMaxLength(100)
                 .HasColumnName("Product_Name");
 
             entity.HasOne(d => d.Category).WithMany(p => p.Products)
