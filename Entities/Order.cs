@@ -15,7 +15,7 @@ public partial class Order
 
     public decimal Sum { get; set; }
 
-    public virtual ICollection<OrderIteam> OrderIteams { get; set; } = new List<OrderIteam>();
+    public virtual ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
 
     public virtual User User { get; set; }
 }

@@ -18,7 +18,7 @@ namespace Repository
             await dbContext.Orders.AddAsync(order);
             await dbContext.SaveChangesAsync();
             return await dbContext.Orders
-            .Include(o => o.OrderIteams)
+            .Include(o => o.OrderItems)
             .ThenInclude(i => i.Product)
             .FirstAsync(o => o.Id == order.Id);
 
@@ -26,7 +26,10 @@ namespace Repository
 
         public async Task<Order> GetOrderById(int id)
         {
-            return await dbContext.Orders.FindAsync(id);
+            return await dbContext.Orders
+            .Include(o => o.OrderItems)
+            .ThenInclude(i => i.Product)
+            .FirstOrDefaultAsync(o => o.Id == id);
 
         }
     }

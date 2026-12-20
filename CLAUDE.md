@@ -12,7 +12,7 @@ dotnet build webAPI.slnx
 $env:ASPNETCORE_ENVIRONMENT = "home"; dotnet run --project webAPI
 ```
 
-- The `http`/`https` launch profiles set `ASPNETCORE_ENVIRONMENT=Development`, which has **no** connection string, so DB calls will fail under them. Only the `IIS Express` profile uses `home`.
+- All launch profiles (`http`, `https`, `IIS Express`) set `ASPNETCORE_ENVIRONMENT=home`. Plain `dotnet run --project webAPI` uses the `http` profile (http://localhost:5083). `Development` has **no** connection string, so DB calls fail under it.
 - Swagger UI (`/swagger`, backed by `/openapi/v1.json`) is mapped only when the environment is `home`.
 - `webAPI/webAPI.http` holds sample requests.
 - There is no test project and no linter configured.
@@ -37,15 +37,15 @@ webAPI (controllers, Program.cs, wwwroot)  ->  Services (Service.csproj)  ->  Re
 ```
 
 - **Entities** (`namespace Entity`): EF Core entity classes, database-first (scaffolded with EF Core Power Tools — see `Entities/efpt.config.json`). The DB is SQL Server `216775882_MyStoreDB`.
-- **Repository** (`namespace Repository`): `MyStoreDBContext` (fluent-API mapping) plus one `IXRepository`/`XRepository` pair per aggregate. Repositories return entities and use `.Include(...)` where navigation data is needed by the DTO mapping (e.g. `Product.Category`, `Order.OrderIteams.Product`).
+- **Repository** (`namespace Repository`): `MyStoreDBContext` (fluent-API mapping) plus one `IXRepository`/`XRepository` pair per aggregate. Repositories return entities and use `.Include(...)` where navigation data is needed by the DTO mapping (e.g. `Product.Category`, `Order.OrderItems.Product`).
 - **Services** (`namespace Service`): business logic over repositories, still working in entities. `UserService` enforces password strength (score must be ≥ 3); failures are signalled by returning `null`, which controllers turn into `BadRequest`/`NoContent`.
 - **DTO** (`namespace DTO`): positional `record` types, split into `...DTORequest` / `...DTOResponse` where input and output differ. (The project is an `Exe` with a placeholder `program.cs`.)
 - **webAPI**: controllers under `api/[controller]` map DTO ⇄ entity with AutoMapper at the controller boundary, then call services. `wwwroot/` contains a small static HTML/JS front end (`home.html`, `Update.html`) that calls the API with `fetch`.
 
 ### Cross-cutting details
 
+- **Code conventions**: REST and Clean Code rules for all new code are in `.claude/rules/rule.md`. Adding endpoints follows the `add-crud-endpoint` skill.
 - **DI registration** is manual in `webAPI/Program.cs`: every new repository and service must be added there (`AddTransient<IX, X>()`).
-- **AutoMapper profile** is `Services/Mapper.cs`. Because DTOs are positional records, properties that don't match by name must be mapped with `.ForCtorParam(...)` (e.g. `CategoryName`, `ProductName`, `OrderItems` ⇄ `OrderIteams`).
+- **AutoMapper profile** is `Services/Mapper.cs`. Because DTOs are positional records, properties that don't match by name must be mapped with `.ForCtorParam(...)` (e.g. `CategoryName` ⇄ `Category.CategoryName`, `ProductName` ⇄ `Product.ProductName`).
 - **Connection strings** live in environment-specific files: `appsettings.home.json` (`ConnectionStrings:home`, local `.\SQLEXPRESS`) and `appsettings.school.json` (`ConnectionStrings:school`). `Program.cs` currently reads the `"home"` key.
 - **Logging** is NLog (`builder.Host.UseNLog()`, with `NLog.MailKit`). `webAPI.csproj` links `nlog.config` from a path outside the repo, so it may be missing on other machines.
-- **Naming quirks match the DB schema — do not "fix" them**: `OrderIteam` / `OrderIteams` and `Quentity`.

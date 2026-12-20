@@ -17,15 +17,12 @@ namespace Service
             CreateMap<Product, ProductDTO>().ForCtorParam("CategoryName", opt => opt.MapFrom(src => src.Category.CategoryName)).ReverseMap();
             CreateMap<User, UserDTOResponse>().ReverseMap();
             CreateMap<UserDTORequest, User>().ReverseMap();
-            CreateMap<OrderIteam, OrderItemDTORequest>().ReverseMap();
-            //CreateMap<OrderIteam, OrderItemDTOResponse>().ForCtorParam("ProductName", opt => opt.MapFrom(src => src.Product.ProductName)).ReverseMap();
-            CreateMap<Order, OrderDTOResponse>()
-                .ForCtorParam("OrderItems", opt => opt.MapFrom(src => src.OrderIteams));
+            CreateMap<OrderItem, OrderItemDTORequest>().ReverseMap();
+            //CreateMap<OrderItem, OrderItemDTOResponse>().ForCtorParam("ProductName", opt => opt.MapFrom(src => src.Product.ProductName)).ReverseMap();
+            CreateMap<Order, OrderDTOResponse>();
+            CreateMap<OrderDTORequest, Order>();
 
-            CreateMap<OrderDTORequest, Order>()
-                .ForMember(dest => dest.OrderIteams, opt => opt.MapFrom(src => src.OrderItems));
-
-            CreateMap<OrderIteam, OrderItemDTOResponse>()
+            CreateMap<OrderItem, OrderItemDTOResponse>()
                 .ForCtorParam("ProductName", opt => opt.MapFrom(src => src.Product.ProductName));
         }
     }

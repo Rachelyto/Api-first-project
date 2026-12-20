@@ -46,7 +46,7 @@ namespace webAPI.Controllers
             if (added == null) return BadRequest();
             OrderDTOResponse orderdtoget = mapper.Map<Order, OrderDTOResponse>(added);
 
-            return CreatedAtAction(nameof(Get), new { id = orderdtoget.UserId },
+            return CreatedAtAction(nameof(Get), new { id = orderdtoget.Id },
             orderdtoget);
         }
 

@@ -21,7 +21,7 @@ public partial class MyStoreDBContext : DbContext
 
     public virtual DbSet<Order> Orders { get; set; }
 
-    public virtual DbSet<OrderIteam> OrderIteams { get; set; }
+    public virtual DbSet<OrderItem> OrderItems { get; set; }
 
     public virtual DbSet<Product> Products { get; set; }
 
@@ -34,8 +34,7 @@ public partial class MyStoreDBContext : DbContext
             entity.Property(e => e.Id).HasColumnName("ID");
             entity.Property(e => e.CategoryName)
                 .IsRequired()
-                .HasMaxLength(10)
-                .IsFixedLength()
+                .HasMaxLength(50)
                 .HasColumnName("CategoryName");
         });
 
@@ -52,21 +51,21 @@ public partial class MyStoreDBContext : DbContext
                 .HasConstraintName("FK_Orders_Users");
         });
 
-        modelBuilder.Entity<OrderIteam>(entity =>
+        modelBuilder.Entity<OrderItem>(entity =>
         {
             entity.Property(e => e.Id).HasColumnName("ID");
             entity.Property(e => e.OrderId).HasColumnName("Order_Id");
             entity.Property(e => e.ProductId).HasColumnName("Product_Id");
 
-            entity.HasOne(d => d.Order).WithMany(p => p.OrderIteams)
+            entity.HasOne(d => d.Order).WithMany(p => p.OrderItems)
                 .HasForeignKey(d => d.OrderId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_OrderIteams_Orders");
+                .HasConstraintName("FK_OrderItems_Orders");
 
-            entity.HasOne(d => d.Product).WithMany(p => p.OrderIteams)
+            entity.HasOne(d => d.Product).WithMany(p => p.OrderItems)
                 .HasForeignKey(d => d.ProductId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_OrderIteams_Products");
+                .HasConstraintName("FK_OrderItems_Products");
         });
 
         modelBuilder.Entity<Product>(entity =>

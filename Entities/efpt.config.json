@@ -23,7 +23,7 @@
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[OrderIteams]",
+         "Name": "[dbo].[OrderItems]",
          "ObjectType": 0
       },
       {
