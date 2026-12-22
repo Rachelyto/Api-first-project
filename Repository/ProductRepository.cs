@@ -1,8 +1,5 @@
 ﻿using Entity;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Repository
 {
@@ -13,17 +10,24 @@ namespace Repository
         {
             this.dbContext = dbContext;
         }
+        // position is the 1-based page number and skip is the page size.
         public async Task<IEnumerable<Product>> GetAllProducts(string? name, int? minPrice, int? maxPrice, string? desc, int[]? categoriesId, int position = 1, int skip = 8)
         {
+            bool isFilteredByCategory = categoriesId != null && categoriesId.Length > 0;
+            int productsToSkip = (position - 1) * skip;
 
             return await dbContext.Products.Where(product =>
-                 (desc == null ? (true) : (product.Description.Contains(desc)))
-                 && (name == null ? (true) : (product.ProductName.Contains(name)))
-                 && ((minPrice == null) ? (true) : (product.Price >= minPrice))
-                 && ((maxPrice == null) ? (true) : (product.Price <= maxPrice))
-                 && ((categoriesId.Length == 0) ? (true) : (categoriesId.Contains(product.CategoryId))))
-                .OrderBy(product => product.Price).Include(p => p.Category).ToListAsync();
-    
+                 (desc == null || product.Description.Contains(desc))
+                 && (name == null || product.ProductName.Contains(name))
+                 && (minPrice == null || product.Price >= minPrice)
+                 && (maxPrice == null || product.Price <= maxPrice)
+                 && (!isFilteredByCategory || categoriesId!.Contains(product.CategoryId)))
+                .OrderBy(product => product.Price)
+                .ThenBy(product => product.Id)
+                .Skip(productsToSkip)
+                .Take(skip)
+                .Include(product => product.Category)
+                .ToListAsync();
         }
     }
 }
