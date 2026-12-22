@@ -45,3 +45,6 @@ app.UseStaticFiles();
 app.MapControllers();
 
 app.Run();
+
+// Lets the integration tests start the app with WebApplicationFactory<Program>.
+public partial class Program { }

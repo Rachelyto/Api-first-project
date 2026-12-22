@@ -15,7 +15,8 @@ $env:ASPNETCORE_ENVIRONMENT = "home"; dotnet run --project webAPI
 - All launch profiles (`http`, `https`, `IIS Express`) set `ASPNETCORE_ENVIRONMENT=home`. Plain `dotnet run --project webAPI` uses the `http` profile (http://localhost:5083). `Development` has **no** connection string, so DB calls fail under it.
 - Swagger UI (`/swagger`, backed by `/openapi/v1.json`) is mapped only when the environment is `home`.
 - `webAPI/webAPI.http` holds sample requests.
-- There is no test project and no linter configured.
+- Tests: `dotnet test webAPI.slnx` runs the xUnit project `Tests/`. Services and controllers are unit-tested with Moq; repositories run against EF Core InMemory (`Tests/Helpers/TestDbContextFactory.cs`). Controller tests use the real AutoMapper profile (`Tests/Helpers/TestMapper.cs`). If the API is running, its bin folder is locked, so add `--artifacts-path <other folder>` to build somewhere else. No linter is configured.
+- Integration tests (`Tests/Integration/`) start the whole API with `WebApplicationFactory<Program>` (environment `IntegrationTests`) and send real HTTP requests. They need SQL Server: by default `.\SQLEXPRESS`, database `MyStoreDB_IntegrationTests`, which is **dropped and recreated** on every run and emptied before every test. Override with the `INTEGRATION_TEST_CONNECTION_STRING` env var; the database name must contain `IntegrationTests` or the run refuses to start. Run only these with `dotnet test --filter "FullyQualifiedName~Integration"`.
 
 ### Database MCP server (Data API builder)
 
